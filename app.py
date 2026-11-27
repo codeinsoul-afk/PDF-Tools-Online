@@ -14,7 +14,10 @@ from pdf2docx import Converter
 
 app = Flask(__name__)
 
-# Project folders
+# -------------------------
+# PROJECT FOLDERS
+# -------------------------
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
@@ -26,13 +29,18 @@ os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 # Maximum upload size: 20 MB
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 
-# Cross-platform application paths
+# -------------------------
+# CROSS-PLATFORM SOFTWARE PATHS
+# -------------------------
+
 if os.name == "nt":
     SOFFICE = r"C:\Program Files\LibreOffice\program\soffice.exe"
     GHOSTSCRIPT = r"C:\Program Files\gs\gs10.08.0\bin\gswin64c.exe"
 else:
     SOFFICE = shutil.which("soffice") or "soffice"
     GHOSTSCRIPT = shutil.which("gs") or "gs"
+
+
 # -------------------------
 # HOME PAGE
 # -------------------------
@@ -40,6 +48,33 @@ else:
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
+# -------------------------
+# ABOUT PAGE
+# -------------------------
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+# -------------------------
+# CONTACT PAGE
+# -------------------------
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
+
+
+# -------------------------
+# PRIVACY POLICY PAGE
+# -------------------------
+
+@app.route("/privacy-policy")
+def privacy_policy():
+    return render_template("privacy_policy.html")
 
 
 # -------------------------
@@ -51,7 +86,7 @@ def word_to_pdf():
 
     if request.method == "POST":
 
-        if not os.path.isfile(SOFFICE):
+        if not os.path.isfile(SOFFICE) and shutil.which(SOFFICE) is None:
             return render_template(
                 "word_to_pdf.html",
                 error="LibreOffice installation not found."
@@ -288,7 +323,6 @@ def split_pdf():
 
             total_pages = len(reader.pages)
 
-            # Accept page numbers such as 1,3,5-7
             selected_pages = []
 
             for part in pages_input.split(","):
@@ -384,7 +418,7 @@ def compress_pdf():
                 error="Please upload a PDF file only."
             )
 
-        if not os.path.isfile(GHOSTSCRIPT):
+        if shutil.which(GHOSTSCRIPT) is None and not os.path.isfile(GHOSTSCRIPT):
             return render_template(
                 "compress_pdf.html",
                 error="Ghostscript installation not found."
@@ -453,17 +487,6 @@ def compress_pdf():
 
     return render_template("compress_pdf.html")
 
-# -------------------------
-# FILE SIZE ERROR HANDLER
-# -------------------------
-
-@app.errorhandler(413)
-def file_too_large(error):
-
-    return render_template(
-        "word_to_pdf.html",
-        error="File size exceeds the 20 MB limit."
-    ), 413
 
 # -------------------------
 # PDF TO JPG
@@ -592,9 +615,9 @@ def jpg_to_pdf():
 
         output_path = os.path.join(job_output, "converted_document.pdf")
 
-        try:
-            images = []
+        images = []
 
+        try:
             for file in files:
 
                 filename = secure_filename(file.filename)
@@ -741,6 +764,10 @@ def rotate_pdf():
     return render_template("rotate_pdf.html")
 
 
+# -------------------------
+# PDF TO WORD
+# -------------------------
+
 @app.route("/pdf-to-word", methods=["GET", "POST"])
 def pdf_to_word():
 
@@ -779,7 +806,6 @@ def pdf_to_word():
         try:
             file.save(input_path)
 
-            # Convert PDF into Word document
             converter = Converter(input_path)
 
             try:
@@ -818,6 +844,10 @@ def pdf_to_word():
     return render_template("pdf_to_word.html")
 
 
+# -------------------------
+# ADD PAGE NUMBERS
+# -------------------------
+
 @app.route("/add-page-numbers", methods=["GET", "POST"])
 def add_page_numbers():
 
@@ -827,12 +857,18 @@ def add_page_numbers():
         position = request.form.get("position", "bottom")
 
         if not file or file.filename == "":
-            return render_template("add_page_numbers.html", error="Please select a PDF file.")
+            return render_template(
+                "add_page_numbers.html",
+                error="Please select a PDF file."
+            )
 
         filename = secure_filename(file.filename)
 
         if not filename.lower().endswith(".pdf"):
-            return render_template("add_page_numbers.html", error="Please upload a PDF file only.")
+            return render_template(
+                "add_page_numbers.html",
+                error="Please upload a PDF file only."
+            )
 
         if position not in ["top", "bottom"]:
             position = "bottom"
@@ -901,6 +937,10 @@ def add_page_numbers():
 
     return render_template("add_page_numbers.html")
 
+
+# -------------------------
+# PROTECT PDF
+# -------------------------
 
 @app.route("/protect-pdf", methods=["GET", "POST"])
 def protect_pdf():
@@ -984,10 +1024,23 @@ def protect_pdf():
 
     return render_template("protect_pdf.html")
 
+
+# -------------------------
+# FILE SIZE ERROR HANDLER
+# -------------------------
+
+@app.errorhandler(413)
+def file_too_large(error):
+
+    return render_template(
+        "word_to_pdf.html",
+        error="File size exceeds the 20 MB limit."
+    ), 413
+
+
 # -------------------------
 # RUN APPLICATION
 # -------------------------
-
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
