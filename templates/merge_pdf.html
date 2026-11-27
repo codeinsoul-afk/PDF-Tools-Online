@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merge PDF - PDF Tools Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/merge.js') }}" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h2>📄 PDF Tools Online</h2>
+        <nav>
+            <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <section class="converter">
+
+        <h1>Merge PDF Files</h1>
+        <p>Combine multiple PDF documents into one file for free.</p>
+
+        <form id="mergeForm"
+              action="{{ url_for('merge_pdf') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="upload-box" id="mergeDropZone">
+
+                <div class="upload-icon">📂</div>
+
+                <h2>Select Your PDF Files</h2>
+                <p>Drag and drop at least two PDF files here</p>
+                <p>or</p>
+
+                <label for="pdfFiles" class="choose-file">
+                    Choose PDF Files
+                </label>
+
+                <input
+                    type="file"
+                    id="pdfFiles"
+                    name="files"
+                    accept=".pdf,application/pdf"
+                    multiple
+                    required
+                >
+
+                <div id="selectedFiles" class="file-name">
+                    No files selected
+                </div>
+
+                <button type="submit" id="mergeButton">
+                    Merge PDF
+                </button>
+
+                <div id="mergeProgress" class="progress-section" hidden>
+
+                    <div class="progress-heading">
+                        <span id="mergeStatus">Uploading...</span>
+                        <span id="mergePercent">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="mergeBar" class="progress-bar"></div>
+                    </div>
+
+                    <div id="mergeSpinner" class="spinner" hidden></div>
+
+                    <p id="mergeMessage">
+                        Please wait while we merge your files.
+                    </p>
+
+                </div>
+
+                <div id="mergeSuccess" class="success-message" hidden>
+                    <h3>✓ PDFs Merged Successfully!</h3>
+                    <p>Your merged PDF has been downloaded.</p>
+                </div>
+
+                <div id="mergeError" class="error" hidden></div>
+
+            </div>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </section>
+
+    <footer>
+        <p>PDF Tools Online | Free PDF Tools</p>
+    </footer>
+
+</body>
+</html>

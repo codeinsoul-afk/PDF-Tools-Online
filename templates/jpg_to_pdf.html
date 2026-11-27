@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPG to PDF - PDF Tools Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>📄 PDF Tools Online</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#tools">All Tools</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>JPG to PDF</h1>
+
+    <p>Convert multiple JPG images into one PDF document.</p>
+
+    <form action="{{ url_for('jpg_to_pdf') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div class="upload-box" id="jpgPdfDropZone">
+
+            <span class="upload-icon">🖼️</span>
+
+            <h3>Select image files</h3>
+
+            <p>Choose multiple JPG, JPEG or PNG images.</p>
+
+            <input type="file"
+                   id="jpgPdfFiles"
+                   name="files"
+                   accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                   multiple
+                   required>
+
+            <label for="jpgPdfFiles" class="choose-file">
+                Choose Images
+            </label>
+
+            <p id="jpgPdfFileNames">No files selected</p>
+
+        </div>
+
+        <button type="submit"
+                class="main-button"
+                id="jpgPdfButton">
+            Convert to PDF
+        </button>
+
+    </form>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+</section>
+
+<footer>
+    <h3>PDF Tools Online</h3>
+    <p>Free and easy-to-use PDF tools.</p>
+    <p>© 2026 PDF Tools Online</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/jpg_to_pdf.js') }}"></script>
+
+</body>
+</html>

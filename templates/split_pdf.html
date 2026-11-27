@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Split PDF - PDF Tools Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>📄 PDF Tools Online</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/">All Tools</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Split PDF</h1>
+
+    <p>Extract specific pages from your PDF file easily.</p>
+
+    <form id="splitForm"
+          action="{{ url_for('split_pdf') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div id="splitDropZone" class="upload-box">
+
+            <span>📄</span>
+
+            <h3>Select a PDF file</h3>
+
+            <p>Choose a PDF from your computer</p>
+
+            <input type="file"
+                   id="pdfFile"
+                   name="file"
+                   accept=".pdf,application/pdf"
+                   required>
+
+            <label for="pdfFile" class="main-button">
+                Choose PDF
+            </label>
+
+            <p id="selectedFile">No file selected</p>
+
+        </div>
+
+        <div class="split-options">
+
+            <label for="pages">
+                Enter page numbers to extract
+            </label>
+
+            <input type="text"
+                   id="pages"
+                   name="pages"
+                   placeholder="Example: 1,3,5-7"
+                   required>
+
+            <p>Examples: 1 | 1,3,5 | 2-5 | 1,3-5</p>
+
+        </div>
+
+        <button type="submit" class="main-button" id="splitButton">
+            Split PDF
+        </button>
+
+    </form>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+</section>
+
+<footer>
+    <h3>PDF Tools Online</h3>
+    <p>Free and easy-to-use PDF tools.</p>
+    <p>© 2026 PDF Tools Online</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/split.js') }}"></script>
+
+</body>
+</html>

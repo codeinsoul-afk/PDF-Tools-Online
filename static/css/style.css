@@ -1,0 +1,780 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+header h2 {
+    color: #2563eb;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 22px;
+}
+
+/* Homepage */
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: #eaf1ff;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.main-button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* Tools */
+
+.tools-section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.tools-section h2 {
+    margin-bottom: 25px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.tool-card {
+    background: white;
+    padding: 30px 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ddd;
+    text-decoration: none;
+    color: #222;
+    transition: 0.3s;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #ccc;
+}
+
+.tool-card span {
+    font-size: 32px;
+}
+
+.tool-card h3 {
+    font-size: 19px;
+    margin: 15px 0 10px;
+}
+
+.tool-card p {
+    font-size: 14px;
+    color: #666;
+}
+
+.tool-card small {
+    display: inline-block;
+    color: #2563eb;
+    margin-top: 12px;
+}
+
+/* Converter */
+
+.converter {
+    max-width: 700px;
+    margin: 70px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.converter h1 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.converter p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.upload-box {
+    background: white;
+    border: 2px dashed #2563eb;
+    border-radius: 12px;
+    padding: 45px 20px;
+    margin: 30px 0;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.upload-box input {
+    display: block;
+    margin: 25px auto;
+    max-width: 100%;
+}
+
+.upload-box button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.upload-box button:hover,
+.main-button:hover {
+    background: #1d4ed8;
+}
+
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px;
+}
+
+.back-link {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    margin-top: 30px;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .converter {
+        margin: 30px auto;
+        padding: 20px;
+    }
+}
+
+/* Progress indicator */
+
+.progress-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f5f8ff;
+    border-radius: 10px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #dce5f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.2s ease;
+}
+
+.spinner {
+    width: 35px;
+    height: 35px;
+    border: 4px solid #dce5f5;
+    border-top: 4px solid #2563eb;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#progressMessage {
+    font-size: 14px;
+    color: #555;
+    margin-top: 12px;
+}
+
+.file-name {
+    color: #2563eb;
+    font-weight: bold;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.success-message p {
+    margin-top: 8px;
+}
+
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.upload-box button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.progress-section[hidden],
+.success-message[hidden],
+.error[hidden] {
+    display: none;
+}
+
+/* Drag and drop upload */
+
+.upload-box {
+    transition: 0.3s ease;
+}
+
+.upload-box.drag-active {
+    background: #eaf1ff;
+    border: 2px dashed #2563eb;
+    transform: scale(1.01);
+}
+
+#wordFile {
+    display: none;
+}
+
+.choose-file {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+.choose-file:hover {
+    background: #1d4ed8;
+}
+
+/* =========================
+   MERGE PDF STYLING
+========================= */
+
+#pdfFiles {
+    display: none;
+}
+
+#mergeDropZone {
+    transition: 0.3s ease;
+}
+
+#mergeDropZone.drag-active {
+    background: #eaf1ff;
+    border-color: #2563eb;
+    transform: scale(1.01);
+}
+
+#selectedFiles {
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#mergeButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* =========================
+   SPLIT PDF PAGE STYLING
+========================= */
+
+#pdfFile {
+    display: none;
+}
+
+#splitDropZone {
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 15px;
+    padding: 45px 20px;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+#splitDropZone:hover {
+    background: #f5f8ff;
+    border-color: #1d4ed8;
+}
+
+#splitDropZone > span {
+    font-size: 35px;
+}
+
+#selectedFile {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.split-options {
+    max-width: 500px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.split-options label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#pages {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#pages:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.split-options p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+#splitButton {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 30px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#splitButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+/* =========================
+   COMPRESS PDF PAGE STYLING
+========================= */
+
+#compressFile {
+    display: none;
+}
+
+#compressDropZone {
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 15px;
+    padding: 45px 20px;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+#compressDropZone:hover {
+    background: #f5f8ff;
+    border-color: #1d4ed8;
+}
+
+#compressFileName {
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#compressButton {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 30px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#compressButton:hover {
+    background: #1d4ed8;
+}
+
+#compressButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+/* =========================
+   PDF TO JPG PAGE STYLING
+========================= */
+
+#jpgFile {
+    display: none;
+}
+
+#jpgDropZone {
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 15px;
+    padding: 45px 20px;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+#jpgDropZone:hover {
+    background: #f5f8ff;
+    border-color: #1d4ed8;
+}
+
+#jpgFileName {
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#jpgButton {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 30px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#jpgButton:hover {
+    background: #1d4ed8;
+}
+
+#jpgButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+/* =========================
+   JPG TO PDF PAGE STYLING
+========================= */
+
+#jpgPdfFiles {
+    display: none;
+}
+
+#jpgPdfDropZone {
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 15px;
+    padding: 45px 20px;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+#jpgPdfDropZone:hover {
+    background: #f5f8ff;
+    border-color: #1d4ed8;
+}
+
+#jpgPdfFileNames {
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#jpgPdfButton {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 30px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#jpgPdfButton:hover {
+    background: #1d4ed8;
+}
+
+#jpgPdfButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+/* =========================
+   ROTATE PDF PAGE STYLING
+========================= */
+
+#rotateFile {
+    display: none;
+}
+
+#rotateDropZone {
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 15px;
+    padding: 45px 20px;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+#rotateDropZone:hover {
+    background: #f5f8ff;
+    border-color: #1d4ed8;
+}
+
+#rotateFileName {
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#rotation {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+#rotateButton {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 30px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#rotateButton:hover {
+    background: #1d4ed8;
+}
+
+#rotateButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+/* =========================
+   PDF TO WORD PAGE STYLING
+========================= */
+
+#pdfWordFile {
+    display: none;
+}
+
+#pdfWordDropZone {
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 15px;
+    padding: 45px 20px;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+#pdfWordDropZone:hover {
+    background: #f5f8ff;
+    border-color: #1d4ed8;
+}
+
+#pdfWordFileName {
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#pdfWordButton {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 30px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#pdfWordButton:hover {
+    background: #1d4ed8;
+}
+
+#pdfWordButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Add Page Numbers - Improved Styling */
+
+.upload-box {
+    width: 90%;
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.upload-box form {
+    display: block;
+    text-align: left;
+}
+
+.upload-box label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.upload-box input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    box-sizing: border-box;
+}
+
+.upload-box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.upload-box .main-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.upload-box .main-button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    .upload-box {
+        width: 92%;
+        padding: 22px;
+    }
+}

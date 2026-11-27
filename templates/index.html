@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF Tools Online - Free PDF Converter</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>📄 PDF Tools Online</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#tools">All Tools</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>All Your PDF Tools in One Place</h1>
+
+    <p>
+        Convert, merge, split and compress your PDF files easily.
+        All in one place.
+    </p>
+
+    <a href="#tools" class="main-button">
+        Explore PDF Tools
+    </a>
+
+</section>
+
+<section id="tools" class="tools-section">
+
+    <h2>Explore Our PDF Tools</h2>
+
+    <div class="tools-grid">
+
+        <a href="{{ url_for('word_to_pdf') }}" class="tool-card">
+            <span>📄</span>
+            <h3>Word to PDF</h3>
+            <p>Convert Word documents into PDF.</p>
+        </a>
+
+        <a href="{{ url_for('pdf_to_word') }}" class="tool-card">
+            <span>📝</span>
+            <h3>PDF to Word</h3>
+            <p>Convert PDF files into editable Word documents.</p>
+        </a>
+
+        <a href="{{ url_for('merge_pdf') }}" class="tool-card">
+            <span>🔗</span>
+            <h3>Merge PDF</h3>
+            <p>Combine multiple PDF files into one document.</p>
+        </a>
+
+        <a href="{{ url_for('split_pdf') }}" class="tool-card">
+            <span>✂️</span>
+            <h3>Split PDF</h3>
+            <p>Extract specific pages from PDF files.</p>
+        </a>
+
+        <a href="{{ url_for('compress_pdf') }}" class="tool-card">
+            <span>📦</span>
+            <h3>Compress PDF</h3>
+            <p>Reduce PDF file size.</p>
+        </a>
+
+        <a href="{{ url_for('jpg_to_pdf') }}" class="tool-card">
+            <span>🖼️</span>
+            <h3>JPG to PDF</h3>
+            <p>Convert images into a PDF document.</p>
+        </a>
+
+        <a href="{{ url_for('pdf_to_jpg') }}" class="tool-card">
+            <span>🖼️</span>
+            <h3>PDF to JPG</h3>
+            <p>Convert PDF pages into images.</p>
+        </a>
+
+        <a href="{{ url_for('rotate_pdf') }}" class="tool-card">
+            <span>🔄</span>
+            <h3>Rotate PDF</h3>
+            <p>Rotate PDF pages by 90°, 180° or 270°.</p>
+        </a>
+
+        <a href="{{ url_for('add_page_numbers') }}" class="tool-card">
+            <span>🔢</span>
+            <h3>Add Page Numbers</h3>
+            <p>Add page numbers to the top or bottom of your PDF.</p>
+        </a>
+
+
+        <a href="{{ url_for('protect_pdf') }}" class="tool-card">
+           <span>🔐</span>
+           <h3>Protect PDF</h3>
+           <p>Add a password to secure your PDF document.</p>
+        </a>
+
+
+    </div>
+
+</section>
+
+<footer id="about">
+    <h3>PDF Tools Online</h3>
+    <p>Free and easy-to-use PDF tools.</p>
+    <p>© 2026 PDF Tools Online</p>
+</footer>
+
+</body>
+</html>

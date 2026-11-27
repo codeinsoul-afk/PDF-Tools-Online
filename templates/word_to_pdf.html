@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Word to PDF Converter - PDF Tools Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h2>📄 PDF Tools Online</h2>
+
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<section class="converter">
+
+    <h1>Word to PDF Converter</h1>
+
+    <p>Convert your Word documents into PDF files for free.</p>
+
+    <form id="converterForm"
+          action="{{ url_for('word_to_pdf') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <!-- Upload section -->
+
+        <div class="upload-box" id="dropZone">
+
+            <div class="upload-icon">📁</div>
+
+            <h2>Upload Your Word File</h2>
+
+            <p>Drag and drop your DOCX file here</p>
+
+            <p>or</p>
+
+            <label for="wordFile" class="choose-file">
+                Choose Word File
+            </label>
+
+            <input
+                type="file"
+                id="wordFile"
+                name="file"
+                accept=".docx"
+                required
+            >
+
+            <p id="fileName" class="file-name">
+                No file selected
+            </p>
+
+            <button type="submit" id="convertButton">
+                Convert to PDF
+            </button>
+
+            <!-- Progress section -->
+
+            <div id="progressSection" class="progress-section" hidden>
+
+                <div class="progress-heading">
+                    <span id="progressStatus">Uploading...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+
+                <div id="loadingSpinner" class="spinner"></div>
+
+                <p id="progressMessage">
+                    Please wait while we process your document.
+                </p>
+
+            </div>
+
+            <!-- Success message -->
+
+            <div id="successMessage" class="success-message" hidden>
+
+                <h3>✓ PDF Created Successfully!</h3>
+
+                <p>Your converted PDF has been downloaded.</p>
+
+            </div>
+
+            <!-- Error message -->
+
+            <div id="errorMessage" class="error" hidden></div>
+
+        </div>
+
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+</section>
+
+<footer>
+    <p>PDF Tools Online | Free PDF Tools</p>
+</footer>
+
+</body>
+</html>

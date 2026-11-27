@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Page Numbers to PDF - PDF Tools Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>📄 PDF Tools Online</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#tools">All Tools</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Add Page Numbers to PDF</h1>
+
+        <p>
+            Insert page numbers into your PDF easily
+            and download the updated document.
+        </p>
+    </section>
+
+    <div class="upload-box">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label for="file">Select PDF File</label>
+
+            <input
+                type="file"
+                id="file"
+                name="file"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <br><br>
+
+            <label for="position">Page Number Position</label>
+
+            <select id="position" name="position" required>
+                <option value="bottom">Bottom Center</option>
+                <option value="top">Top Center</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit" class="main-button">
+                Add Page Numbers
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+    <p style="text-align: center; margin: 30px;">
+        <a href="/">← Back to Home</a>
+    </p>
+
+    <footer>
+        <h3>PDF Tools Online</h3>
+        <p>Free and easy-to-use PDF tools.</p>
+        <p>© 2026 PDF Tools Online</p>
+    </footer>
+
+</body>
+</html>

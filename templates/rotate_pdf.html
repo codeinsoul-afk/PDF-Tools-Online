@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotate PDF - PDF Tools Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>📄 PDF Tools Online</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#tools">All Tools</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Rotate PDF</h1>
+
+    <p>Rotate all pages of your PDF by your preferred angle.</p>
+
+    <form action="{{ url_for('rotate_pdf') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div class="upload-box" id="rotateDropZone">
+
+            <span class="upload-icon">🔄</span>
+
+            <h3>Select a PDF file</h3>
+
+            <p>Upload the PDF you want to rotate.</p>
+
+            <input type="file"
+                   id="rotateFile"
+                   name="file"
+                   accept=".pdf,application/pdf"
+                   required>
+
+            <label for="rotateFile" class="choose-file">
+                Choose PDF
+            </label>
+
+            <p id="rotateFileName">No file selected</p>
+
+        </div>
+
+        <div class="split-options">
+
+            <label for="rotation">Choose rotation angle:</label>
+
+            <select id="rotation" name="rotation" required>
+                <option value="90">Rotate 90° clockwise</option>
+                <option value="180">Rotate 180°</option>
+                <option value="270">Rotate 270° clockwise</option>
+            </select>
+
+        </div>
+
+        <button type="submit"
+                class="main-button"
+                id="rotateButton">
+            Rotate PDF
+        </button>
+
+    </form>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+</section>
+
+<footer>
+    <h3>PDF Tools Online</h3>
+    <p>Free and easy-to-use PDF tools.</p>
+    <p>© 2026 PDF Tools Online</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/rotate_pdf.js') }}"></script>
+
+</body>
+</html>
