@@ -1,17 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>About PDF Tools Online – Free Online PDF Converter Tools</title>
+    <title>About CodeInSoul – Creator of PDF Tools Online</title>
 
-    <meta name="description" content="Learn about PDF Tools Online, a simple platform offering free online PDF tools to convert, merge, split, compress and manage PDF documents.">
+    <meta name="description" content="Discover CodeInSoul, a software brand focused on building useful digital products. Learn about PDF Tools Online, our first product offering free online PDF tools.">
 
     <meta name="robots" content="index, follow">
 
+    <link rel="icon" type="image/svg+xml"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -31,7 +37,18 @@
             box-shadow: 0 2px 8px #0000000d;
         }
 
-        header h2 { color: #2563eb; margin: 0; }
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo img {
+            width: 240px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
 
         nav a {
             text-decoration: none;
@@ -40,36 +57,88 @@
             font-size: 14px;
         }
 
-        nav a:hover { color: #2563eb; }
+        nav a:hover {
+            color: #2563eb;
+        }
 
         main {
-            max-width: 850px;
+            max-width: 900px;
             margin: 55px auto;
             padding: 40px;
             background: white;
             border-radius: 12px;
             line-height: 1.8;
+            box-shadow: 0 4px 15px #00000008;
         }
 
-        h1 { color: #2563eb; }
+        h1, h2 {
+            color: #09265c;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .tagline {
+            color: #0879e8;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .brand-section {
+            background: #f0f6ff;
+            padding: 22px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .product-section {
+            border-left: 4px solid #0879e8;
+            padding: 10px 20px;
+            margin: 25px 0;
+        }
 
         footer {
             text-align: center;
             padding: 25px;
             color: #64748b;
+            line-height: 1.8;
         }
 
         @media(max-width: 600px) {
-            header { padding: 18px 5%; }
-            nav a { margin: 0 8px 0 0; }
-            main { margin: 25px 15px; padding: 25px; }
+            header {
+                padding: 18px 5%;
+            }
+
+            .brand-logo img {
+                width: 190px;
+            }
+
+            nav a {
+                margin: 0 8px 0 0;
+            }
+
+            main {
+                margin: 25px 15px;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
         }
     </style>
 </head>
+
 <body>
 
+<!-- Header -->
 <header>
-    <h2>PDF Tools Online</h2>
+    <a href="/" class="brand-logo">
+        <img src="{{ url_for('static', filename='images/pdf-tools-logo.svg') }}"
+             alt="PDF Tools Online - A CodeInSoul Product">
+    </a>
+
     <nav>
         <a href="/">Home</a>
         <a href="/about">About</a>
@@ -78,21 +147,66 @@
     </nav>
 </header>
 
+<!-- Main Content -->
 <main>
-    <h1>About PDF Tools Online</h1>
+
+    <h1>About CodeInSoul</h1>
+
+    <p class="tagline">Build • Create • Innovate</p>
 
     <p>
-        Welcome to PDF Tools Online, a simple online platform designed
-        to make working with PDF documents easier.
+        Welcome to CodeInSoul, a software brand focused on building
+        useful, accessible and easy-to-use digital products.
     </p>
 
     <p>
-        Our goal is to provide useful PDF tools in one convenient place.
-        You can convert, merge, split, compress and manage your PDF files
-        without installing desktop software.
+        Our vision is to create practical technology solutions that
+        simplify everyday tasks and make digital experiences easier
+        for people.
     </p>
 
-    <h2>Our Tools</h2>
+    <!-- Brand Section -->
+    <div class="brand-section">
+
+        <h2>Our Vision</h2>
+
+        <p>
+            At CodeInSoul, we believe technology should be simple,
+            useful and accessible. We aim to develop digital products
+            that help people work smarter, save time and solve
+            everyday challenges.
+        </p>
+
+    </div>
+
+    <!-- First Product -->
+    <h2>Our First Product</h2>
+
+    <div class="product-section">
+
+        <h3>PDF Tools Online</h3>
+
+        <p>
+            PDF Tools Online is the first product under the CodeInSoul
+            brand. It is designed to make working with PDF documents
+            simple and convenient.
+        </p>
+
+        <p>
+            Users can convert, merge, split, compress and manage PDF
+            files using a collection of easy-to-use online tools.
+        </p>
+
+        <p>
+            <a href="/" style="color:#0879e8; font-weight:bold;">
+                Explore PDF Tools Online
+            </a>
+        </p>
+
+    </div>
+
+    <!-- Tools -->
+    <h2>Available PDF Tools</h2>
 
     <ul>
         <li>Word to PDF</li>
@@ -107,20 +221,26 @@
         <li>Protect PDF</li>
     </ul>
 
+    <!-- Mission -->
     <h2>Our Mission</h2>
 
     <p>
-        We aim to make everyday document management simple and accessible
-        through easy-to-use online tools.
+        Our mission is to build helpful digital products that combine
+        simplicity, functionality and innovation.
     </p>
 
     <p>
-        Thank you for using PDF Tools Online!
+        Thank you for being part of our journey.
     </p>
+
+    <p class="tagline">CodeInSoul — Build • Create • Innovate</p>
+
 </main>
 
+<!-- Footer -->
 <footer>
-    © 2026 PDF Tools Online. All rights reserved.
+    <p>PDF Tools Online — A CodeInSoul Product</p>
+    <p>© 2026 CodeInSoul. All rights reserved.</p>
 </footer>
 
 </body>
