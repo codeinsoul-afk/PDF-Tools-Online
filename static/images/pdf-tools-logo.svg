@@ -1,0 +1,37 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08A5FF"/>
+      <stop offset="100%" stop-color="#0750D8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- PDF document icon -->
+  <rect x="8" y="8" width="76" height="94" rx="12"
+        fill="white" stroke="#09265C" stroke-width="5"/>
+
+  <path d="M59 8 L84 33 L59 33 Z" fill="url(#blue)"/>
+
+  <rect x="14" y="43" width="64" height="29" rx="5"
+        fill="url(#blue)"/>
+
+  <text x="46" y="64" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="20" font-weight="bold" fill="white">PDF</text>
+
+  <!-- Brand name -->
+  <text x="105" y="55"
+        font-family="Arial, sans-serif"
+        font-size="37" font-weight="bold"
+        fill="#09265C">PDF Tools</text>
+
+  <text x="105" y="88"
+        font-family="Arial, sans-serif"
+        font-size="27" font-weight="bold"
+        fill="#0879E8">Online</text>
+
+  <text x="275" y="87"
+        font-family="Arial, sans-serif"
+        font-size="12" fill="#64748B">A CodeInSoul Product</text>
+</svg>

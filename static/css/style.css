@@ -838,3 +838,29 @@ footer {
         padding: 15px;
     }
 }
+
+/* PDF Tools Online Brand Logo */
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-logo img {
+    width: 260px;
+    height: auto;
+    display: block;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .brand-logo img {
+        width: 210px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-logo img {
+        width: 180px;
+    }
+}
