@@ -6,14 +6,23 @@ import shutil
 import fitz
 import zipfile
 
-from flask import Flask, render_template, request, send_file
+from flask import Flask, render_template, request, send_file, send_from_directory
 from werkzeug.utils import secure_filename
 from pypdf import PdfWriter, PdfReader
 from PIL import Image
 from pdf2docx import Converter
 
+
 app = Flask(__name__)
 
+@app.route("/robots.txt")
+def robots():
+    return send_from_directory(app.root_path, "robots.txt")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    return send_from_directory(app.root_path, "sitemap.xml")
 # -------------------------
 # PROJECT FOLDERS
 # -------------------------
