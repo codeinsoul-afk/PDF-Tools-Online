@@ -1,0 +1,16 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08A5FF"/>
+      <stop offset="100%" stop-color="#0750D8"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="5" width="80" height="90" rx="12"
+        fill="white" stroke="#09265C" stroke-width="5"/>
+  <path d="M65 5 L90 30 L65 30 Z" fill="url(#blue)"/>
+  <rect x="16" y="40" width="68" height="32" rx="5" fill="url(#blue)"/>
+  <text x="50" y="63" text-anchor="middle"
+        font-family="Arial" font-size="22"
+        font-weight="bold" fill="white">PDF</text>
+</svg>
